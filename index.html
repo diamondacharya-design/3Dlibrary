@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tunaw's Holographic Library</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <div id="info-panel">
+        <h2>✨ Tunaw's Library</h2>
+        <p>Navigate through the holographic city of books!</p>
+        <div id="book-details">
+            <p style="color: #88ddff; font-size: 12px; font-weight: 500; padding: 12px; background: rgba(0, 50, 80, 0.2); border-radius: 8px; text-align: center;">Click on a building to view the book</p>
+        </div>
+    </div>
+
+    <div id="search-bar">
+        <input type="text" id="search-input" placeholder="Search books...">
+    </div>
+
+    <button id="admin-toggle">⚙️ Admin Panel</button>
+
+    <div id="admin-panel">
+        <h3>📚 Library Management</h3>
+        
+        <div class="form-group">
+            <label>Book Title *</label>
+            <input type="text" id="book-title" placeholder="Enter book title">
+        </div>
+
+        <div class="form-group">
+            <label>Author *</label>
+            <input type="text" id="book-author" placeholder="Enter author name">
+        </div>
+
+        <div class="form-group">
+            <label>Genre *</label>
+            <input type="text" id="book-genre" placeholder="e.g., Science Fiction">
+        </div>
+
+        <div class="form-group">
+            <label>PDF File *</label>
+            <label for="pdf-file" class="file-input-label">Choose PDF File</label>
+            <input type="file" id="pdf-file" accept=".pdf">
+            <div id="file-name" class="file-name"></div>
+        </div>
+
+        <button class="btn" onclick="addBook()">➕ Add Book</button>
+        <button class="btn" onclick="clearLibrary()">🗑️ Clear All</button>
+
+        <div class="book-list">
+            <h4 style="color: #00ffff; margin-bottom: 10px;">Current Books:</h4>
+            <div id="book-list-items"></div>
+        </div>
+    </div>
+
+    <div id="controls">
+        <div class="control-item"><strong>🎮 Controls:</strong></div>
+        <div class="control-item">🖱️ Mouse Drag: Rotate view</div>
+        <div class="control-item">🔍 Scroll: Zoom in/out</div>
+        <div class="control-item">👆 Click Building: Open PDF</div>
+    </div>
+
+    <div id="pdf-viewer">
+        <div id="pdf-viewer-header">
+            <div id="pdf-viewer-title">Book Title</div>
+            <button id="pdf-close">✕ Close</button>
+        </div>
+        <div id="pdf-content">
+            <canvas id="pdf-canvas"></canvas>
+        </div>
+        <div id="pdf-controls">
+            <button class="pdf-nav-btn" id="pdf-prev">← Previous</button>
+            <span id="pdf-page-info">Page 1 of 1</span>
+            <button class="pdf-nav-btn" id="pdf-next">Next →</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
